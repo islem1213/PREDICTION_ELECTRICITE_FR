@@ -22,6 +22,8 @@ dependencies = [
     "mlforecast>=0.13",
     "matplotlib>=3.8",
     "tabulate>=0.10.0",
+    "chronos-forecasting>=3.0.0",
+    "timesfm[torch]>=3.0.2",
 ]
 
 [dependency-groups]
