@@ -1,8 +1,8 @@
 # Reproduce everything with: make install data backtest evaluate
-.PHONY: install data backtest evaluate tables test lint format
+.PHONY: install data backtest evaluate tables assets app test lint format
 
 install:
-	uv sync
+	uv sync --extra app
 
 data:
 	uv run python scripts/download_data.py
@@ -16,6 +16,12 @@ evaluate:
 
 tables:
 	uv run python scripts/make_tables.py
+
+assets:
+	uv run python scripts/build_app_assets.py
+
+app:
+	cd app && uv run --extra app python app.py
 
 test:
 	uv run pytest
