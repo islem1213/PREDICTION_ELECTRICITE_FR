@@ -40,6 +40,37 @@ def daily_models(seed: int = 0) -> list:
     ]
 
 
+def daily_temperature_models(seed: int = 0) -> list:
+    """Daily models that accept exogenous temperature (smoothed temperature, heating / cooling
+    degree days). They are run under the realised and the normal weather regimes."""
+    t = "load_mw"
+    weather = ["hdd", "cdd"]
+    return [
+        StatsForecastModel(
+            "DHR-AutoARIMA + temp",
+            lambda: AutoARIMA(season_length=7, d=0, D=0),
+            "D",
+            t,
+            exog_cols=CALENDAR + weather,
+            fourier_k=4,
+            max_train=3 * 365,
+        ),
+        LightGBMModel("LightGBM + temp", target=t, exog_cols=CALENDAR + ["temp_s", *weather], seed=seed),
+    ]
+
+
+def foundation_models(names: tuple[str, ...] = ("bolt-small", "bolt-base", "timesfm")) -> list:
+    """Loaded lazily: each model downloads its weights from the Hugging Face Hub on first use."""
+    from .foundation import ChronosBolt, TimesFM
+
+    makers = {
+        "bolt-small": lambda: ChronosBolt("small"),
+        "bolt-base": lambda: ChronosBolt("base"),
+        "timesfm": TimesFM,
+    }
+    return [makers[n]() for n in names]
+
+
 def monthly_stat_models() -> list:
     t = "energy_per_day"
     kw = dict(freq="MS", target=t, multiplier_col="n_days")
