@@ -1,43 +1,19 @@
-model,reference,horizon,dm_stat,p_value,n_origins,hac_lag
-AutoARIMA,Hybrid HDD + GBM [realised weather],1,3.493888768127074,0.0007788225789117967,81,1
-AutoETS,Hybrid HDD + GBM [realised weather],1,3.6751081690391905,0.0004285220416613901,81,1
-GAM daily (aggregated) [normal weather],Hybrid HDD + GBM [realised weather],1,4.343267393733481,4.080011198297396e-05,81,1
-GAM daily (aggregated) [realised weather],Hybrid HDD + GBM [realised weather],1,0.4227419036528731,0.6736177262060623,81,1
-GAM monthly [normal weather],Hybrid HDD + GBM [realised weather],1,4.079643427356929,0.00010595808455210542,81,1
-GAM monthly [realised weather],Hybrid HDD + GBM [realised weather],1,1.3833413487239044,0.17040856165183052,81,1
-GBM monthly [normal weather],Hybrid HDD + GBM [realised weather],1,5.2780063864879185,1.0927295212157774e-06,81,1
-GBM monthly [realised weather],Hybrid HDD + GBM [realised weather],1,4.21375014992997,6.547394547153796e-05,81,1
-Hybrid HDD + GBM [normal weather],Hybrid HDD + GBM [realised weather],1,4.050761846070842,0.00011739856796766902,81,1
-Regression HDD + AR(1) [normal weather],Hybrid HDD + GBM [realised weather],1,3.6886503923207377,0.00040951111739363555,81,1
-Regression HDD + AR(1) [realised weather],Hybrid HDD + GBM [realised weather],1,0.9556363586456066,0.3421348733387901,81,1
-Regression HDD [normal weather],Hybrid HDD + GBM [realised weather],1,4.011423217056489,0.00013490416296520243,81,1
-Regression HDD [realised weather],Hybrid HDD + GBM [realised weather],1,2.6280895515117897,0.010290907550638521,81,1
-Seasonal naive (12m),Hybrid HDD + GBM [realised weather],1,4.444798299213209,2.8010766768735373e-05,81,1
-AutoARIMA,Hybrid HDD + GBM [realised weather],3,3.0018013050738817,0.003579345086871098,81,3
-AutoETS,Hybrid HDD + GBM [realised weather],3,3.0743104542255457,0.0028857173032739046,81,3
-GAM daily (aggregated) [normal weather],Hybrid HDD + GBM [realised weather],3,3.8598241083212024,0.00022880589481517853,81,3
-GAM daily (aggregated) [realised weather],Hybrid HDD + GBM [realised weather],3,0.8090534521044684,0.42088408979109804,81,3
-GAM monthly [normal weather],Hybrid HDD + GBM [realised weather],3,3.3020912093929566,0.0014359751589699328,81,3
-GAM monthly [realised weather],Hybrid HDD + GBM [realised weather],3,1.6371131745065601,0.10553483635496996,81,3
-GBM monthly [normal weather],Hybrid HDD + GBM [realised weather],3,3.526863112112062,0.0006995585918257801,81,3
-GBM monthly [realised weather],Hybrid HDD + GBM [realised weather],3,4.121716260852807,9.119059056718909e-05,81,3
-Hybrid HDD + GBM [normal weather],Hybrid HDD + GBM [realised weather],3,3.570034333272278,0.000607280832173829,81,3
-Regression HDD + AR(1) [normal weather],Hybrid HDD + GBM [realised weather],3,3.5662785597294793,0.0006148261662872304,81,3
-Regression HDD + AR(1) [realised weather],Hybrid HDD + GBM [realised weather],3,2.063827387284138,0.042275967468613763,81,3
-Regression HDD [normal weather],Hybrid HDD + GBM [realised weather],3,3.6768539202482597,0.00042602500215631003,81,3
-Regression HDD [realised weather],Hybrid HDD + GBM [realised weather],3,2.7369061689441767,0.007639256855890659,81,3
-Seasonal naive (12m),Hybrid HDD + GBM [realised weather],3,3.5737508824354176,0.0005999007738940165,81,3
-AutoARIMA,Hybrid HDD + GBM [realised weather],12,3.1129882164205087,0.002569004037041045,81,12
-AutoETS,Hybrid HDD + GBM [realised weather],12,3.008937979724285,0.0035047753613915503,81,12
-GAM daily (aggregated) [normal weather],Hybrid HDD + GBM [realised weather],12,4.0680773608641685,0.00011040473588779061,81,12
-GAM daily (aggregated) [realised weather],Hybrid HDD + GBM [realised weather],12,0.9864912470096887,0.32686635415500565,81,12
-GAM monthly [normal weather],Hybrid HDD + GBM [realised weather],12,3.1915954085672826,0.0020225949533697043,81,12
-GAM monthly [realised weather],Hybrid HDD + GBM [realised weather],12,2.413975648498131,0.018063486940793676,81,12
-GBM monthly [normal weather],Hybrid HDD + GBM [realised weather],12,3.379979633607828,0.0011229833808617973,81,12
-GBM monthly [realised weather],Hybrid HDD + GBM [realised weather],12,6.036370698367957,4.679508076972e-08,81,12
-Hybrid HDD + GBM [normal weather],Hybrid HDD + GBM [realised weather],12,3.688199648046345,0.00041013076403547,81,12
-Regression HDD + AR(1) [normal weather],Hybrid HDD + GBM [realised weather],12,3.7665387357424196,0.00031483182681965875,81,12
-Regression HDD + AR(1) [realised weather],Hybrid HDD + GBM [realised weather],12,2.9451360807207143,0.004225716407961199,81,12
-Regression HDD [normal weather],Hybrid HDD + GBM [realised weather],12,3.8043874508841165,0.0002767455260674371,81,12
-Regression HDD [realised weather],Hybrid HDD + GBM [realised weather],12,3.2977635557832925,0.0014555714171457504,81,12
-Seasonal naive (12m),Hybrid HDD + GBM [realised weather],12,3.192291128682041,0.0020182843354322336,81,12
+model,reference,horizon,loss,dm_stat,p_value,n_origins,hac_lag,mean_loss_model,mean_loss_reference
+Chronos-Bolt base,AutoARIMA,1,se,-0.9404389222938423,0.3498234958342705,81,1,2852256.283230299,3233554.2473359904
+Chronos-Bolt small,AutoARIMA,1,se,-0.848056680177203,0.3989366662251138,81,1,2924976.050197817,3233554.2473359904
+TimesFM 2.5,AutoARIMA,1,se,-1.2029125739553426,0.23255813355655067,81,1,2796793.1008663955,3233554.2473359904
+Chronos-Bolt base,GAM daily (aggregated) [normal weather],1,ql,-1.01865201352749,0.31192668209851193,70,1,309.2870799564414,335.4110196697196
+Chronos-Bolt small,GAM daily (aggregated) [normal weather],1,ql,-0.8369960848831661,0.4054843800823139,70,1,314.5024484134878,335.4110196697196
+TimesFM 2.5,GAM daily (aggregated) [normal weather],1,ql,-1.5036946173254995,0.1372235943037254,70,1,303.62397184165735,335.4110196697196
+Chronos-Bolt base,AutoARIMA,3,se,-0.4215122319448105,0.6745115218619779,81,3,3448512.8250192655,3657172.3319032597
+Chronos-Bolt small,AutoARIMA,3,se,-0.7936983210937457,0.42971901499379883,81,3,3300100.26978432,3657172.3319032597
+TimesFM 2.5,AutoARIMA,3,se,-0.815121708215425,0.41742274148356195,81,3,3341279.1814048267,3657172.3319032597
+Chronos-Bolt base,GAM daily (aggregated) [normal weather],3,ql,0.42417667632064265,0.6727565489327292,70,3,351.54328211364873,344.2376609754882
+Chronos-Bolt small,GAM daily (aggregated) [normal weather],3,ql,0.2152490555916047,0.8302081156829402,70,3,348.14700778903625,344.2376609754882
+TimesFM 2.5,GAM daily (aggregated) [normal weather],3,ql,-0.15325612403478497,0.8786436180545505,70,3,340.64493146594367,344.2376609754882
+Chronos-Bolt base,Hybrid HDD + GBM [normal weather],12,se,0.8633857495386674,0.39050653308250405,81,12,4330309.567284067,3773018.322959086
+Chronos-Bolt small,Hybrid HDD + GBM [normal weather],12,se,0.7093154551660459,0.48019091562654126,81,12,4132874.589558926,3773018.322959086
+TimesFM 2.5,Hybrid HDD + GBM [normal weather],12,se,0.9473940772596217,0.3462910088890656,81,12,4389719.820835422,3773018.322959086
+Chronos-Bolt base,GAM daily (aggregated) [normal weather],12,ql,2.218239332729877,0.029832208081794175,70,12,365.16774167808586,330.8726800834142
+Chronos-Bolt small,GAM daily (aggregated) [normal weather],12,ql,2.662065157429673,0.009654732085294368,70,12,364.51808202863583,330.8726800834142
+TimesFM 2.5,GAM daily (aggregated) [normal weather],12,ql,0.9444519679194507,0.34823421261588183,70,12,350.61150826994765,330.8726800834142

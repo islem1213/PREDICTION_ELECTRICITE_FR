@@ -1,0 +1,85 @@
+pool,method,expert,final_weight,mean_weight
+all ex ante experts,EWA,AutoARIMA,0.08631694907053039,0.06024747875471619
+all ex ante experts,EWA,AutoETS,0.02635249594854181,0.023610528518886675
+all ex ante experts,EWA,Chronos-Bolt base,0.2306841179321255,0.3451615371839957
+all ex ante experts,EWA,Chronos-Bolt small,0.19143412041529434,0.15279298270053973
+all ex ante experts,EWA,GAM daily (aggregated) [normal weather],0.08112312618050391,0.08538163254595635
+all ex ante experts,EWA,GAM monthly [normal weather],0.05857586946742674,0.055668737794646844
+all ex ante experts,EWA,GBM monthly [normal weather],0.00012671170638041502,0.006332738498760902
+all ex ante experts,EWA,Hybrid HDD + GBM [normal weather],0.03950836446328065,0.04531666709523524
+all ex ante experts,EWA,Regression HDD + AR(1) [normal weather],0.011899853893128582,0.023475034727777833
+all ex ante experts,EWA,Regression HDD [normal weather],0.00917663820312924,0.023901438417918842
+all ex ante experts,EWA,Seasonal naive (12m),1.5819465727257018e-05,0.002232302383368106
+all ex ante experts,EWA,TimesFM 2.5,0.2647859332539313,0.17587892137819755
+all ex ante experts,EG,AutoARIMA,0.07513400209425576,0.059755137595069036
+all ex ante experts,EG,AutoETS,0.017238600693970985,0.020490660121392733
+all ex ante experts,EG,Chronos-Bolt base,0.2675205052256211,0.3377900109167441
+all ex ante experts,EG,Chronos-Bolt small,0.11911374837850894,0.09993055968061973
+all ex ante experts,EG,GAM daily (aggregated) [normal weather],0.07640484701148384,0.10406525804815378
+all ex ante experts,EG,GAM monthly [normal weather],0.07210507344361981,0.07619263088718872
+all ex ante experts,EG,GBM monthly [normal weather],0.02179579906733779,0.02501499752112529
+all ex ante experts,EG,Hybrid HDD + GBM [normal weather],0.05638402863428279,0.056966811474451796
+all ex ante experts,EG,Regression HDD + AR(1) [normal weather],0.07181115316985501,0.04831844950372744
+all ex ante experts,EG,Regression HDD [normal weather],0.04690715687234115,0.04480440176827901
+all ex ante experts,EG,Seasonal naive (12m),0.006353922493228789,0.007619634916993049
+all ex ante experts,EG,TimesFM 2.5,0.1692311629154942,0.11905144756625534
+all ex ante experts,Ridge,AutoARIMA,0.10208200492672174,0.08563288405538899
+all ex ante experts,Ridge,AutoETS,-0.05991264186185974,-0.013460407242230075
+all ex ante experts,Ridge,Chronos-Bolt base,0.21340909435582017,0.1880779753838866
+all ex ante experts,Ridge,Chronos-Bolt small,0.09953361116189033,0.08517641180853512
+all ex ante experts,Ridge,GAM daily (aggregated) [normal weather],0.07431032889621929,0.1434616000458864
+all ex ante experts,Ridge,GAM monthly [normal weather],0.1026423692196155,0.11181429766742632
+all ex ante experts,Ridge,GBM monthly [normal weather],0.18816939561214163,0.12037594937907013
+all ex ante experts,Ridge,Hybrid HDD + GBM [normal weather],0.04584477196331346,0.10886388985518378
+all ex ante experts,Ridge,Regression HDD + AR(1) [normal weather],0.061346010900038266,0.015748684089428436
+all ex ante experts,Ridge,Regression HDD [normal weather],0.024649283635997332,0.048071468088650884
+all ex ante experts,Ridge,Seasonal naive (12m),-0.07835680135610919,-0.11411447706176198
+all ex ante experts,Ridge,TimesFM 2.5,0.21112699509731914,0.205367966986348
+all ex ante experts,ML-Poly,AutoARIMA,0.0610908819975388,0.03469658710054427
+all ex ante experts,ML-Poly,AutoETS,0.0,0.0010288065843621398
+all ex ante experts,ML-Poly,Chronos-Bolt base,0.1576508588207351,0.17848984787768915
+all ex ante experts,ML-Poly,Chronos-Bolt small,0.14073796756388257,0.14880731977320405
+all ex ante experts,ML-Poly,GAM daily (aggregated) [normal weather],0.12083013062776879,0.21066653503818109
+all ex ante experts,ML-Poly,GAM monthly [normal weather],0.08943644907275995,0.07506149075987945
+all ex ante experts,ML-Poly,GBM monthly [normal weather],0.0,0.0019814654628308873
+all ex ante experts,ML-Poly,Hybrid HDD + GBM [normal weather],0.045427887025663326,0.048341810055183815
+all ex ante experts,ML-Poly,Regression HDD + AR(1) [normal weather],0.03939725740249987,0.0287701259670537
+all ex ante experts,ML-Poly,Regression HDD [normal weather],0.018158137018285125,0.027316918162149186
+all ex ante experts,ML-Poly,Seasonal naive (12m),0.0,0.0010288065843621398
+all ex ante experts,ML-Poly,TimesFM 2.5,0.3272704304708664,0.24381028663455998
+without foundation models,EWA,AutoARIMA,0.21870124538806707,0.14322993751233087
+without foundation models,EWA,AutoETS,0.11222541204935371,0.07390263453551693
+without foundation models,EWA,GAM daily (aggregated) [normal weather],0.21120070733692664,0.3746151861916038
+without foundation models,EWA,GAM monthly [normal weather],0.17585945416824014,0.13959783632760966
+without foundation models,EWA,GBM monthly [normal weather],0.005579319040674191,0.0194857593440669
+without foundation models,EWA,Hybrid HDD + GBM [normal weather],0.14092519909861667,0.11441663784819545
+without foundation models,EWA,Regression HDD + AR(1) [normal weather],0.07176718718068777,0.0643074367296049
+without foundation models,EWA,Regression HDD [normal weather],0.06200992366275204,0.06581837973744653
+without foundation models,EWA,Seasonal naive (12m),0.0017315520746816024,0.0046261917736250486
+without foundation models,EG,AutoARIMA,0.5541754608642698,0.24571809722479027
+without foundation models,EG,AutoETS,0.06343778365591587,0.08815404722898443
+without foundation models,EG,GAM daily (aggregated) [normal weather],0.11981048434699802,0.20509314644843152
+without foundation models,EG,GAM monthly [normal weather],0.11135379065960932,0.13844548640142598
+without foundation models,EG,GBM monthly [normal weather],0.01411761813287289,0.054032053106405444
+without foundation models,EG,Hybrid HDD + GBM [normal weather],0.052154752693053294,0.10219640909811804
+without foundation models,EG,Regression HDD + AR(1) [normal weather],0.051362886207834316,0.07572487215053757
+without foundation models,EG,Regression HDD [normal weather],0.03168202507985786,0.07247360082858875
+without foundation models,EG,Seasonal naive (12m),0.001905198359588645,0.01816228751271803
+without foundation models,Ridge,AutoARIMA,0.2668353251971292,0.19091519105744084
+without foundation models,Ridge,AutoETS,0.10138392059603056,0.12308045146324936
+without foundation models,Ridge,GAM daily (aggregated) [normal weather],0.10831597843109667,0.15540473167687713
+without foundation models,Ridge,GAM monthly [normal weather],0.1679982350384239,0.1715543700536438
+without foundation models,Ridge,GBM monthly [normal weather],0.27203343642865835,0.17333693293764127
+without foundation models,Ridge,Hybrid HDD + GBM [normal weather],0.052676108021775546,0.11254268517388427
+without foundation models,Ridge,Regression HDD + AR(1) [normal weather],0.044685712094160494,0.045998149336209194
+without foundation models,Ridge,Regression HDD [normal weather],0.019187169502907817,0.07296310066936235
+without foundation models,Ridge,Seasonal naive (12m),-0.05368645500879469,-0.06388077330945498
+without foundation models,ML-Poly,AutoARIMA,0.20092279678536396,0.1164199614602618
+without foundation models,ML-Poly,AutoETS,0.12375001626408731,0.05686577760068275
+without foundation models,ML-Poly,GAM daily (aggregated) [normal weather],0.2704906972330307,0.22858773912433364
+without foundation models,ML-Poly,GAM monthly [normal weather],0.3455831201825597,0.36368169682116347
+without foundation models,ML-Poly,GBM monthly [normal weather],0.0,0.0060302938025140656
+without foundation models,ML-Poly,Hybrid HDD + GBM [normal weather],0.05145411762199742,0.18437773184682668
+without foundation models,ML-Poly,Regression HDD + AR(1) [normal weather],0.007799251912960886,0.023296506209582294
+without foundation models,ML-Poly,Regression HDD [normal weather],0.0,0.019368551022152545
+without foundation models,ML-Poly,Seasonal naive (12m),0.0,0.0013717421124828531
