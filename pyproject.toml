@@ -21,6 +21,7 @@ dependencies = [
     "statsforecast>=2.0",
     "mlforecast>=0.13",
     "matplotlib>=3.8",
+    "tabulate>=0.10.0",
 ]
 
 [dependency-groups]
