@@ -1,5 +1,5 @@
 # Reproduce everything with: make install data backtest evaluate
-.PHONY: install data backtest evaluate tables assets app test lint format
+.PHONY: install data backtest evaluate tables assets site app test lint format
 
 install:
 	uv sync --extra app
@@ -20,6 +20,12 @@ tables:
 assets:
 	uv run python scripts/build_app_assets.py
 
+# Static site published on Hugging Face Spaces (served locally on http://localhost:8000)
+site:
+	uv run python app/build_site.py
+	uv run python -m http.server 8000 --directory app/site
+
+# Interactive Gradio version, local only
 app:
 	cd app && uv run --extra app python app.py
 
