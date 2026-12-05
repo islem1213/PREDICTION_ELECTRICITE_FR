@@ -19,3 +19,6 @@ Thumbs.db
 .vscode/
 .idea/
 .ipynb_checkpoints/
+
+# Smoke-test outputs (run_backtest.py --quick)
+results/backtest/quick/

@@ -1,5 +1,5 @@
-# Reproduce everything with: make install && make data && make backtest
-.PHONY: install data backtest test lint format
+# Reproduce everything with: make install data backtest evaluate
+.PHONY: install data backtest evaluate tables test lint format
 
 install:
 	uv sync
@@ -9,6 +9,13 @@ data:
 
 backtest:
 	uv run python scripts/run_backtest.py
+
+evaluate:
+	uv run python scripts/evaluate.py
+	uv run python scripts/make_tables.py
+
+tables:
+	uv run python scripts/make_tables.py
 
 test:
 	uv run pytest
