@@ -154,7 +154,7 @@ def aggregation_monthly(cfg: dict) -> None:
             methods[name] = (yh, P)
         methods["ML-Poly"] = ag.ml_poly(X, y)
         best_pred, best_i = ag.oracle_best_expert(X, y)
-        methods[f"Oracle: best expert ({F.columns[best_i]})"] = (best_pred, None)
+        methods[f"Oracle: best expert by RMSE ({F.columns[best_i]})"] = (best_pred, None)
         conv_pred, _ = ag.oracle_convex(X, y)
         methods["Oracle: best convex combination"] = (conv_pred, None)
         for name, (yh, P) in methods.items():
