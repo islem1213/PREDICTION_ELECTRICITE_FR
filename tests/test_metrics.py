@@ -63,3 +63,13 @@ def test_dm_detects_clearly_better_model_and_not_equal_ones():
     e1, e2 = rng.normal(0, 1, 300), rng.normal(0, 1, 300)
     _, p_eq = M.diebold_mariano(e1, e2)
     assert p_eq > 0.01
+
+
+def test_interval_quantile_loss_matches_pinball_average():
+    y = np.array([0.0, 3.0, -4.0])
+    med, lo80, hi80, lo95, hi95 = (np.zeros(3), -np.ones(3), np.ones(3), -2 * np.ones(3), 2 * np.ones(3))
+    ql = M.interval_quantile_loss(y, med, lo80, hi80, lo95, hi95).mean()
+    taus = M.INTERVAL_TAUS
+    qs = [lo95, lo80, med, hi80, hi95]
+    expected = np.mean([M.pinball(y, q, t) for t, q in zip(taus, qs, strict=True)])
+    assert ql == pytest.approx(expected)

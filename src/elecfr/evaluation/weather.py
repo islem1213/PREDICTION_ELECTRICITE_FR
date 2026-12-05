@@ -52,3 +52,39 @@ def daily_scenario(daily: pd.DataFrame, cutoff_day: pd.Timestamp, end_day: pd.Ti
     both["hdd"] = np.maximum(0, th["heating_threshold"] - temp_s)
     both["cdd"] = np.maximum(0, temp_s - th["cooling_threshold"])
     return both
+
+
+class DailyWeatherFuture:
+    """Future builder for daily models with temperature: adds ``temp_s``, ``hdd``, ``cdd`` of the
+    regime to the calendar columns (picklable, for the parallel backtest)."""
+
+    cols = ("temp_s", "hdd", "cdd")
+
+    def __init__(self, daily: pd.DataFrame, regime: str):
+        self.daily, self.regime = daily, regime
+
+    def __call__(self, train, future, cutoff):
+        scen = daily_scenario(self.daily, cutoff, future.index[-1], self.regime)
+        out = future.copy()
+        for c in self.cols:
+            out[c] = scen.loc[future.index, c].to_numpy()
+        return out
+
+
+class MonthlyWeatherFuture:
+    """Future builder for monthly experts: monthly regressors of the regime, plus the daily scenario
+    in ``attrs["daily"]`` for the daily GAM (picklable)."""
+
+    def __init__(self, daily: pd.DataFrame, regime: str):
+        self.daily, self.regime = daily, regime
+
+    def __call__(self, train, future, cutoff):
+        from ..data.build import build_monthly
+
+        end_day = future.index[-1] + pd.offsets.MonthEnd(0)
+        scen = daily_scenario(self.daily, cutoff + pd.offsets.MonthEnd(0), end_day, self.regime)
+        out = (
+            build_monthly(scen).loc[future.index].drop(columns=["energy_gwh", "energy_per_day", "n_days_obs"])
+        )
+        out.attrs["daily"] = scen
+        return out

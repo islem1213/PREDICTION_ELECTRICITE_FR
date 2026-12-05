@@ -32,6 +32,10 @@ def _scores(g: pd.DataFrame, levels: Sequence[int]) -> dict:
             out[f"cov{lv}"] = M.coverage(y, g[lo], g[hi])
             out[f"width{lv}"] = M.width(g[lo], g[hi])
             out[f"winkler{lv}"] = M.winkler(y, g[lo], g[hi], lv)
+    if all(c in g and g[c].notna().all() for c in ("lo-80", "hi-80", "lo-95", "hi-95")):
+        out["QL"] = float(
+            M.interval_quantile_loss(y, p, g["lo-80"], g["hi-80"], g["lo-95"], g["hi-95"]).mean()
+        )
     out["n_origins"] = g["cutoff"].nunique()
     out["n"] = len(g)
     return out
@@ -82,6 +86,52 @@ def dm_tests(
                 "p_value": p,
                 "n_origins": len(d),
                 "hac_lag": lag,
+            }
+        )
+    return pd.DataFrame(rows)
+
+
+def row_loss(bt: pd.DataFrame, loss: str) -> pd.Series:
+    """Per-row loss: 'se' (squared error of the point forecast) or 'ql' (interval quantile loss)."""
+    if loss == "se":
+        return (bt["y"] - bt["mean"]) ** 2
+    if loss == "ql":
+        return pd.Series(
+            M.interval_quantile_loss(bt["y"], bt["mean"], bt["lo-80"], bt["hi-80"], bt["lo-95"], bt["hi-95"]),
+            index=bt.index,
+        )
+    raise ValueError(loss)
+
+
+def dm_pairs(
+    bt: pd.DataFrame,
+    pairs: Sequence[tuple[str, str]],
+    horizon: int,
+    step_between_origins: int,
+    loss: str = "se",
+) -> pd.DataFrame:
+    """DM tests for (model, reference) pairs on per-origin mean losses over steps 1..horizon
+    (same HAC lag rule as ``dm_tests``). Statistic < 0 means ``model`` is more accurate."""
+    sub = bt[bt["step"] <= horizon]
+    sub = sub.assign(loss=row_loss(sub, loss))
+    per_origin = sub.pivot_table(index="cutoff", columns="model", values="loss", aggfunc="mean")
+    lag = max(1, math.ceil(horizon / step_between_origins))
+    rows = []
+    for m, ref in pairs:
+        d = per_origin[[m, ref]].dropna()
+        stat, p = M.diebold_mariano(d[m].to_numpy(), d[ref].to_numpy(), h=lag, power=1)
+        rows.append(
+            {
+                "model": m,
+                "reference": ref,
+                "horizon": horizon,
+                "loss": loss,
+                "dm_stat": stat,
+                "p_value": p,
+                "n_origins": len(d),
+                "hac_lag": lag,
+                "mean_loss_model": d[m].mean(),
+                "mean_loss_reference": d[ref].mean(),
             }
         )
     return pd.DataFrame(rows)

@@ -96,3 +96,16 @@ def diebold_mariano(e1, e2, h: int = 1, power: int = 2) -> tuple[float, float]:
     hln = dm * np.sqrt((n + 1 - 2 * h + h * (h - 1) / n) / n)
     p = 2 * stats.t.cdf(-abs(hln), df=n - 1)
     return float(hln), float(p)
+
+
+INTERVAL_TAUS = (0.025, 0.1, 0.5, 0.9, 0.975)
+
+
+def interval_quantile_loss(y, median, lo80, hi80, lo95, hi95) -> np.ndarray:
+    """Per-observation mean pinball loss over the five quantiles implied by a median and central
+    80 % / 95 % intervals (tau = 0.025, 0.1, 0.5, 0.9, 0.975). Lower is better. It is a coarse
+    discretisation of CRPS / 2 and puts point and quantile models on the same footing."""
+    y = _a(y)
+    qs = [_a(lo95), _a(lo80), _a(median), _a(hi80), _a(hi95)]
+    losses = [np.maximum(t * (y - q), (t - 1) * (y - q)) for t, q in zip(INTERVAL_TAUS, qs, strict=True)]
+    return np.mean(losses, axis=0)
