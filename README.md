@@ -4,9 +4,11 @@ Zero-shot time-series foundation models (Chronos-Bolt, TimesFM 2.5) against tune
 thermosensitive models, with conformal prediction intervals, evaluated by rolling-origin backtesting
 on RTE eCO2mix data, 2012-2026.
 
-**Status: phase 2 of 4** (data, baselines, foundation models, conformal intervals, expert aggregation).
-Next: Gradio app on Hugging Face Spaces (phase 3), CI and final write-up (phase 4). The live demo
-link will be added here in phase 3.
+**Demo: [huggingface.co/spaces/islem231323/french-electricity-forecasting](https://huggingface.co/spaces/islem231323/french-electricity-forecasting)**
+(forecast of the day with conformal intervals, backtest explorer, metric tables).
+
+**Status: phase 3 of 4** (data, baselines, foundation models, conformal intervals, expert aggregation,
+demo). Next: CI and final write-up (phase 4).
 
 **Research question.** Does a time-series foundation model used zero-shot do better than well-tuned
 statistical models on French load, for point accuracy and for the quality of its uncertainty? Does
@@ -470,6 +472,9 @@ DM < 0 means the foundation model has the lower loss.
   rolling window trades part of that guarantee for adaptivity, and monthly calibration sets are
   small.
 - LightGBM is recursive over 90 days, so its errors can compound at long horizons.
+- The demo's forecast of the day starts from RTE real-time data, which are revised later, and is
+  refreshed by a scheduled GitHub Actions job; GitHub suspends scheduled jobs after 60 days without
+  activity in the repository, after which the page shows the last forecast computed.
 
 ## Reproduce
 
@@ -498,6 +503,9 @@ src/elecfr/aggregation.py  sequential expert aggregation (from v0.1)
 scripts/                   download_data.py, run_backtest.py, evaluate.py, make_tables.py
 tests/                     leakage, metrics, conformal coverage, aggregation, data (no network)
 results/                   backtests, metrics, forecasts with intervals (the app reads them)
+app/                       demo: build_site.py (static site + forecast of the day), live.py, site/
+                           front-end, app.py (interactive Gradio version, local only)
+.github/workflows/         daily job that recomputes the forecast and publishes the Space
 legacy/                    v0.1 of the study (2012-2020, expert aggregation), kept for reference
 ```
 
