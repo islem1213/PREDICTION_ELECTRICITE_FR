@@ -22,3 +22,6 @@ Thumbs.db
 
 # Smoke-test outputs (run_backtest.py --quick)
 results/backtest/quick/
+
+# Static site data (rebuilt by app/build_site.py, published to the Hugging Face Space)
+app/site/data/

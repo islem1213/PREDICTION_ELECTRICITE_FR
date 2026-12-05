@@ -1,9 +1,9 @@
-# Hugging Face Space (CPU). Gradio itself is installed from sdk_version in README.md.
+# Packages needed by app/build_site.py (static site + forecast of the day), installed by the daily
+# GitHub Actions job. CPU-only torch keeps the install small.
 --extra-index-url https://download.pytorch.org/whl/cpu
 torch==2.15.0
 chronos-forecasting==3.0.0
 transformers==5.26.0
-plotly==7.2.0
 pandas==2.3.3
 numpy==2.2.6
 pyarrow==26.0.1
