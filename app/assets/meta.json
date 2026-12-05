@@ -1,0 +1,61 @@
+{
+  "built_from_commit": "2e57580",
+  "history_end": "2026-08-31",
+  "consumption_dataset": "eco2mix-national-cons-def",
+  "realtime_dataset": "eco2mix-national-tr",
+  "api_base": "https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets",
+  "levels": [
+    80,
+    95
+  ],
+  "live_calibration": {
+    "Chronos-Bolt small": {
+      "step_edges": [
+        7,
+        30,
+        90
+      ],
+      "q80": [
+        968.8880208333285,
+        -74.06640625,
+        -432.90885416666424
+      ],
+      "q95": [
+        5680.15625,
+        3592.8307291666715,
+        2743.4973958333285
+      ],
+      "n_scores": [
+        325,
+        1093,
+        3030
+      ],
+      "targets_from": "2024-08-30",
+      "targets_to": "2026-08-29"
+    },
+    "Chronos-Bolt base": {
+      "step_edges": [
+        7,
+        30,
+        90
+      ],
+      "q80": [
+        14.915364583335759,
+        -839.1067708333358,
+        -1028.9453125
+      ],
+      "q95": [
+        2792.875,
+        1879.2161458333358,
+        1480.4401041666642
+      ],
+      "n_scores": [
+        325,
+        1093,
+        3030
+      ],
+      "targets_from": "2024-08-30",
+      "targets_to": "2026-08-29"
+    }
+  }
+}
