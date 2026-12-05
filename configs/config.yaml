@@ -1,0 +1,46 @@
+# Central configuration. Every script reads this file (see src/elecfr/config.py).
+seed: 0
+
+data:
+  # ODRÉ (Open Data Réseaux Énergies) Explore API v2.1, Opendatasoft platform.
+  api_base: https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets
+  # National eCO2mix, "Données définitives" (2012 -> previous year) and
+  # "Données consolidées" (current year), 30-min consumption in MW.
+  consumption_dataset: eco2mix-national-cons-def
+  # Daily regional temperatures (tmin / tmoy / tmax, °C), available from 2016-01-01.
+  temperature_dataset: temperature-quotidienne-regionale
+  start: "2012-01-01"
+  # Last day used for modelling. Frozen so that results are reproducible even though the
+  # source keeps being updated (consolidated data are revised until they become definitive).
+  end: "2026-08-31"
+  raw_dir: data/raw
+  processed_dir: data/processed
+  # A day is kept only if it has at least this many of its 48 half-hourly values
+  # (46 on the spring DST day, 50 on the autumn one).
+  min_obs_per_day: 44
+
+backtest:
+  daily:
+    horizon: 90             # forecast length; metrics reported for steps 1..7, 1..30, 1..90
+    report_horizons: [7, 30, 90]
+    first_cutoff: "2019-01-06"   # Sunday; first forecast day is Monday 2019-01-07
+    step_days: 14           # one forecast origin every two weeks
+    season_length: 7
+  monthly:
+    horizon: 12
+    first_cutoff: "2018-12-01"   # last training month; first target month 2019-01
+    step_months: 1
+    season_length: 12
+  levels: [80, 95]
+
+periods:                    # analysis sub-periods for atypical regimes (by target date)
+  pre_covid:      ["2019-01-01", "2020-02-29"]
+  covid:          ["2020-03-01", "2021-06-30"]
+  pre_crisis:     ["2021-07-01", "2022-08-31"]
+  energy_crisis:  ["2022-09-01", "2023-12-31"]
+  post_crisis:    ["2024-01-01", "2026-08-31"]
+
+thermal:
+  heating_threshold: 14.5   # °C, from the 2012-2015 calibration of the original study
+  cooling_threshold: 21.0
+  smoothing_alpha: 0.6      # exponential smoothing of temperature (building inertia)
